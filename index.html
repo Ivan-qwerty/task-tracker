@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Трекер задач с геймификацией</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="app">
+
+
+        <h1>
+            📋 Трекер задач
+            <small>геймификация</small>
+        </h1>
+        <p class="subhead">Добавляй дела, получай опыт и прокачивай уровень! 💪</p>
+
+
+        <div class="profile">
+            <label>
+                👤 ФИО:
+                <input type="text" id="userName" placeholder="Введите имя" />
+            </label>
+            <label>
+                📅 Дата:
+                <input type="date" id="userDate" />
+            </label>
+            <button class="save-btn" onclick="saveProfile()">💾 Сохранить</button>
+        </div>
+
+
+        <div class="xp-area">
+            <span class="xp-label">⚡ Прогресс:</span>
+            <div class="track">
+                <div class="fill" id="xpFill" style="width: 0%;"></div>
+            </div>
+            <span class="xp-value" id="xpValue">0 / 500</span>
+        </div>
+
+
+        <div class="add-form">
+            <input type="text" id="taskInput" placeholder="Что нужно сделать?" />
+            <select id="difficultySelect">
+                <option value="Лёгкая">🟢 Лёгкая (5–8 XP)</option>
+                <option value="Средняя" selected>🟡 Средняя (10–15 XP)</option>
+                <option value="Сложная">🔴 Сложная (18–30 XP)</option>
+                <option value="Эпичная">⚫ Эпичная (40–60 XP)</option>
+            </select>
+            <button onclick="addTask()">+ Добавить</button>
+        </div>
+
+
+        <div class="list-header">
+            <span>📌 Список задач</span>
+            <span style="color: #7890aa; font-weight: 400;" id="taskCounter">0 задач</span>
+        </div>
+        <div id="taskList">
+            <div class="empty-state">📭 Пока нет задач. Добавьте первую!</div>
+        </div>
+
+        <button class="reset-btn" onclick="resetAll()">♻️ Сбросить весь прогресс</button>
+
+        <div class="footer-info">
+            💾 Данные сохраняются автоматически в браузере (localStorage)
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
